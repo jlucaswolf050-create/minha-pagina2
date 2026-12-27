@@ -54,13 +54,24 @@ body {
     width: 100%;
     min-height: 130vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 20px;
+    padding: 30px 0;
     z-index: 1;
     pointer-events: none;
 }
 
-/* Imagem */
+/* Logo da prefeitura */
+#logo-prefeitura {
+    display: block;
+    width: min(500px, 80vw);
+    height: auto;
+    object-fit: contain;
+}
+
+/* Documento principal */
 #imagem-principal {
     display: block;
     width: auto;
@@ -72,6 +83,10 @@ body {
 
 /* Celular */
 @media (max-width: 600px) {
+    #logo-prefeitura {
+        width: 85vw;
+    }
+
     #imagem-principal {
         max-width: calc(100vw - 30px);
     }
