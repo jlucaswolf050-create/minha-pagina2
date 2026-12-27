@@ -17,75 +17,64 @@ body {
     min-height: 130vh;
 }
 
-/* ÁREA PRINCIPAL */
+/* Área principal */
 .pagina {
+    position: relative;
     width: 100%;
     min-height: 130vh;
 }
 
-/* CONTÊINER FIXO */
-.container-imagem {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100svh;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    z-index: 2;
-    pointer-events: none;
-}
-
-/* IMAGEM */
-#imagem-principal {
-    display: block;
-
-    width: auto;
-    height: auto;
-
-    max-width: min(65vw, 650px);
-    max-height: calc(100svh - 40px);
-
-    object-fit: contain;
-    border: 1px solid #464444;
-}
-
-/* FAIXA INFERIOR */
+/* Faixa azul superior e inferior */
+body::before,
 body::after {
     content: "";
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 156px;
-    background: #0170b1;
-    z-index: 0;
-    pointer-events: none;
-}
-
-/* FAIXA SUPERIOR */
-body::before {
-    content: "";
-    position: absolute;
-    top: 0;
     left: 0;
     width: 100%;
     height: 157px;
-    background: #0170b1;
+    background-color: #0170b1;
     z-index: 0;
     pointer-events: none;
 }
 
-/* CELULAR */
-@media (max-width: 600px) {
-    .container-imagem {
-        height: 100vh;
-        height: 100svh;
-    }
+body::before {
+    top: 0;
+}
 
+body::after {
+    bottom: 0;
+}
+
+/* Imagem fixa no centro da tela */
+.container-imagem {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    pointer-events: none;
+    transform: none !important;
+}
+
+/* Imagem principal */
+#imagem-principal {
+    display: block;
+    position: relative !important;
+    width: auto;
+    height: auto;
+    max-width: min(65vw, 650px);
+    max-height: calc(100svh - 40px);
+    object-fit: contain;
+    border: 1px solid #464444;
+    transform: none !important;
+}
+
+/* Celular */
+@media (max-width: 600px) {
     #imagem-principal {
         max-width: calc(100vw - 30px);
         max-height: calc(100svh - 40px);
