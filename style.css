@@ -17,45 +17,43 @@ body {
     min-height: 130vh;
 }
 
-/* Área principal */
+/* ÁREA PRINCIPAL */
 .pagina {
-    position: relative;
-    z-index: 1;
     width: 100%;
     min-height: 130vh;
+}
+
+/* CONTÊINER FIXO */
+.container-imagem {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+
+    z-index: 2;
+    pointer-events: none;
 }
 
-/* Contêiner da imagem */
-.container-imagem {
-    position: relative;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
-
-/* Imagem fixa */
+/* IMAGEM */
 #imagem-principal {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-
     display: block;
-    width: 65%;
+
+    width: auto;
     height: auto;
 
-    max-width: 650px;
-    max-height: calc(100dvh - 30px);
+    max-width: min(65vw, 650px);
+    max-height: calc(100svh - 40px);
 
     object-fit: contain;
     border: 1px solid #464444;
-    z-index: 2;
 }
 
-/* Faixa azul inferior */
+/* FAIXA INFERIOR */
 body::after {
     content: "";
     position: absolute;
@@ -68,7 +66,7 @@ body::after {
     pointer-events: none;
 }
 
-/* Faixa azul superior */
+/* FAIXA SUPERIOR */
 body::before {
     content: "";
     position: absolute;
@@ -81,22 +79,15 @@ body::before {
     pointer-events: none;
 }
 
-/* Ajustes para celular */
+/* CELULAR */
 @media (max-width: 600px) {
-
-    .pagina {
-        padding: 0;
+    .container-imagem {
+        height: 100vh;
+        height: 100svh;
     }
 
     #imagem-principal {
-        width: auto;
-        height: auto;
-
         max-width: calc(100vw - 30px);
-        max-height: calc(100dvh - 30px);
-
-        position: fixed;
-        inset: 0;
-        margin: auto;
+        max-height: calc(100svh - 40px);
     }
 }
