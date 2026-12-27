@@ -9,40 +9,43 @@ html,
 body {
     width: 100%;
     min-height: 100%;
-    background-color: #BFE6FF;
 }
 
 body {
-    position: relative;
-    min-height: 130vh;
+    background-color: #BFE6FF;
 }
 
-/* Área principal */
+/* Página */
 .pagina {
     position: relative;
     width: 100%;
     min-height: 130vh;
+    background-color: #BFE6FF;
+    overflow: visible;
 }
 
-/* Faixas azuis superior e inferior */
-body::before,
-body::after {
+/* Faixa superior */
+.pagina::before {
     content: "";
     position: absolute;
+    top: 0;
     left: 0;
     width: 100%;
     height: 157px;
     background-color: #0170b1;
     z-index: 0;
-    pointer-events: none;
 }
 
-body::before {
-    top: 0;
-}
-
-body::after {
+/* Faixa inferior */
+.pagina::after {
+    content: "";
+    position: absolute;
     bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 157px;
+    background-color: #0170b1;
+    z-index: 0;
 }
 
 /* Container da imagem */
@@ -53,20 +56,17 @@ body::after {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    z-index: 999;
-    pointer-events: none;
+    z-index: 1;
 }
 
-/* Imagem principal */
+/* Imagem */
 #imagem-principal {
     display: block;
-    position: relative;
     width: auto;
     height: auto;
     max-width: min(65vw, 650px);
-    max-height: none;
-    object-fit: contain;
     border: 1px solid #464444;
+    object-fit: contain;
 }
 
 /* Celular */
