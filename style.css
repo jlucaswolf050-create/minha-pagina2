@@ -24,11 +24,11 @@ body {
     min-height: 130vh;
 }
 
-/* Faixas azuis */
+/* Faixas azuis superior e inferior */
 body::before,
 body::after {
     content: "";
-    position: fixed;
+    position: absolute;
     left: 0;
     width: 100%;
     height: 157px;
@@ -45,38 +45,33 @@ body::after {
     bottom: 0;
 }
 
-/* Imagem fixa no centro */
+/* Container da imagem */
 .container-imagem {
-    position: fixed !important;
-    inset: 0 !important;
+    position: relative;
     width: 100%;
-    height: 100vh;
-    height: 100svh;
+    min-height: 130vh;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     z-index: 999;
     pointer-events: none;
-    transform: none !important;
 }
 
 /* Imagem principal */
 #imagem-principal {
     display: block;
-    position: relative !important;
+    position: relative;
     width: auto;
     height: auto;
     max-width: min(65vw, 650px);
-    max-height: calc(100svh - 40px);
+    max-height: none;
     object-fit: contain;
     border: 1px solid #464444;
-    transform: none !important;
 }
 
 /* Celular */
 @media (max-width: 600px) {
     #imagem-principal {
         max-width: calc(100vw - 30px);
-        max-height: calc(100svh - 40px);
     }
 }
